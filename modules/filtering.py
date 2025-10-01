@@ -1,3 +1,5 @@
+from typing import Dict, Tuple, Union, Optional
+
 def gc_content(sequence: str) -> float:
     """
     Calculates GC-content percentage of the given nucleotide sequence.
