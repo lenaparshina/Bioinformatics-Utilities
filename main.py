@@ -6,11 +6,8 @@ from modules.sequence_tools import (
     complement,
     reverse_complement,
 )
-from modules.filtering import (
-    gc_content,
-    average_quality,
-    in_bounds
-)
+from modules.filtering import gc_content, average_quality, in_bounds
+
 
 def run_dna_rna_tools(*args: str):
     """
@@ -33,21 +30,21 @@ def run_dna_rna_tools(*args: str):
     for seq in sequences:
         valid = is_nucleic_acid(seq)
         if not valid:
-            if procedure == 'is_nucleic_acid':
+            if procedure == "is_nucleic_acid":
                 results.append(False)
             else:
                 results.append(False)
             continue
 
-        if procedure == 'is_nucleic_acid':
+        if procedure == "is_nucleic_acid":
             results.append(True)
-        elif procedure == 'transcribe':
+        elif procedure == "transcribe":
             results.append(transcribe(seq))
-        elif procedure == 'reverse':
+        elif procedure == "reverse":
             results.append(reverse(seq))
-        elif procedure == 'complement':
+        elif procedure == "complement":
             results.append(complement(seq))
-        elif procedure == 'reverse_complement':
+        elif procedure == "reverse_complement":
             results.append(reverse_complement(seq))
         else:
             raise ValueError(f"Неизвестная процедура: {procedure}")
@@ -56,11 +53,12 @@ def run_dna_rna_tools(*args: str):
         return results[0]
     return results
 
+
 def filter_fastq(
     seqs: Dict[str, Tuple[str, str]],
     gc_bounds: Optional[Union[Tuple[float, float], float]] = (0, 100),
     length_bounds: Optional[Union[Tuple[int, int], int]] = (0, 2**32),
-    quality_threshold: float = 0
+    quality_threshold: float = 0,
 ) -> Dict[str, Tuple[str, str]]:
     """
     Filters FASTQ sequences by GC content, length, and average quality thresholds.
@@ -80,8 +78,10 @@ def filter_fastq(
         length = len(seq)
         avg_qual = average_quality(qual)
 
-        if (in_bounds(gc, gc_bounds, (0, 100)) and
-            in_bounds(length, length_bounds, (0, 2**32)) and
-            avg_qual >= quality_threshold):
+        if (
+            in_bounds(gc, gc_bounds, (0, 100))
+            and in_bounds(length, length_bounds, (0, 2**32))
+            and avg_qual >= quality_threshold
+        ):
             filtered[name] = (seq, qual)
     return filtered
