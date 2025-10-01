@@ -13,6 +13,7 @@ def gc_content(sequence: str) -> float:
         return 0
     return (gc_count / len(sequence)) * 100
 
+
 def average_quality(quality_string: str) -> float:
     """
     Calculates the average quality score of a read on the Phred+33 scale.
@@ -28,10 +29,11 @@ def average_quality(quality_string: str) -> float:
         return 0
     return sum(scores) / len(scores)
 
+
 def in_bounds(
-    value: float, 
-    bounds: Optional[Union[Tuple[float, float], float]], 
-    default_bounds: Tuple[float, float]
+    value: float,
+    bounds: Optional[Union[Tuple[float, float], float]],
+    default_bounds: Tuple[float, float],
 ) -> bool:
     """
     Checks if a value is within the specified bounds.
