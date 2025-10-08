@@ -11,9 +11,10 @@ from modules.filtering import (
     average_quality,
     in_bounds,
     filter_fastq_dict,
-    read_fastq, 
+    read_fastq,
     write_fastq,
-    filter_fastq_on_the_fly)
+    filter_fastq_on_the_fly,
+)
 
 
 def run_dna_rna_tools(*args: str):
@@ -67,7 +68,7 @@ def filter_fastq(
     gc_bounds: Optional[Union[Tuple[float, float], float]] = (0, 100),
     length_bounds: Optional[Union[Tuple[int, int], int]] = (0, 2**32),
     quality_threshold: float = 0,
-    on_the_fly: bool = False
+    on_the_fly: bool = False,
 ) -> None:
     """
     Filters FASTQ sequences by GC content, length, and average quality thresholds.
@@ -84,8 +85,12 @@ def filter_fastq(
         None
     """
     if on_the_fly:
-        filter_fastq_on_the_fly(input_fastq, output_fastq, gc_bounds, length_bounds, quality_threshold)
+        filter_fastq_on_the_fly(
+            input_fastq, output_fastq, gc_bounds, length_bounds, quality_threshold
+        )
     else:
         seqs = read_fastq(input_fastq)
-        filtered_seqs = filter_fastq_dict(seqs, gc_bounds, length_bounds, quality_threshold)
+        filtered_seqs = filter_fastq_dict(
+            seqs, gc_bounds, length_bounds, quality_threshold
+        )
         write_fastq(filtered_seqs, output_fastq)
