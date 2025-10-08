@@ -208,3 +208,7 @@ __marimo__/
 example_fastq.fastq
 filtered/on_the_fly_filtered.fastq
 filtered/test_output.fastq
+example_blast_results.txt
+example_multiline_fasta.fasta
+example_blast_results_parsed.txt
+example_multiline_fasta_oneline.fasta
