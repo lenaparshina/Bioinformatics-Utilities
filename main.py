@@ -6,7 +6,14 @@ from modules.sequence_tools import (
     complement,
     reverse_complement,
 )
-from modules.filtering import gc_content, average_quality, in_bounds
+from modules.filtering import (
+    gc_content,
+    average_quality,
+    in_bounds,
+    filter_fastq_dict,
+    read_fastq, 
+    write_fastq,
+    filter_fastq_on_the_fly)
 
 
 def run_dna_rna_tools(*args: str):
@@ -55,33 +62,30 @@ def run_dna_rna_tools(*args: str):
 
 
 def filter_fastq(
-    seqs: Dict[str, Tuple[str, str]],
+    input_fastq: str,
+    output_fastq: str,
     gc_bounds: Optional[Union[Tuple[float, float], float]] = (0, 100),
     length_bounds: Optional[Union[Tuple[int, int], int]] = (0, 2**32),
     quality_threshold: float = 0,
-) -> Dict[str, Tuple[str, str]]:
+    on_the_fly: bool = False
+) -> None:
     """
     Filters FASTQ sequences by GC content, length, and average quality thresholds.
 
     Args:
-        seqs (dict): Dictionary of sequences, keys are sequence names, values are tuples (sequence, quality).
+        input_fastq (str): Path to input FASTQ file.
+        output_fastq (str): Path to output FASTQ file.
         gc_bounds (tuple or float, optional): Allowed GC content range or upper bound (default (0, 100)).
         length_bounds (tuple or int, optional): Allowed sequence length range or upper bound (default (0, 2**32)).
         quality_threshold (float, optional): Minimum average Phred quality score (default 0).
+        on_the_fly (bool, optional): If True, process sequences one by one to save memory (default False).
 
     Returns:
-        dict: Filtered dictionary of sequences satisfying all criteria.
+        None
     """
-    filtered: Dict[str, Tuple[str, str]] = {}
-    for name, (seq, qual) in seqs.items():
-        gc = gc_content(seq)
-        length = len(seq)
-        avg_qual = average_quality(qual)
-
-        if (
-            in_bounds(gc, gc_bounds, (0, 100))
-            and in_bounds(length, length_bounds, (0, 2**32))
-            and avg_qual >= quality_threshold
-        ):
-            filtered[name] = (seq, qual)
-    return filtered
+    if on_the_fly:
+        filter_fastq_on_the_fly(input_fastq, output_fastq, gc_bounds, length_bounds, quality_threshold)
+    else:
+        seqs = read_fastq(input_fastq)
+        filtered_seqs = filter_fastq_dict(seqs, gc_bounds, length_bounds, quality_threshold)
+        write_fastq(filtered_seqs, output_fastq)
