@@ -212,3 +212,13 @@ example_blast_results.txt
 example_multiline_fasta.fasta
 example_blast_results_parsed.txt
 example_multiline_fasta_oneline.fasta
+*.fastq
+filtered/
+test.py
+test_output.fastq
+on_the_fly_filtered.fastq
+filtered_gc.fastq
+filtered_length.fastq
+filtered_quality.fastq
+filtered_all.fastq
+.vscode/
